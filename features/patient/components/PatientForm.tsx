@@ -1,0 +1,429 @@
+"use client";
+
+import { useState, type TextareaHTMLAttributes } from "react";
+
+import { Alert, Button, Input } from "@/components/ui";
+import { usePatientForm } from "@/features/patient/hooks";
+
+import { ChevronDown } from "lucide-react";
+
+type Gender = "male" | "female" | "other";
+
+const genderOptions: Array<{ value: Gender; label: string }> = [
+  { value: "male", label: "Male" },
+  { value: "female", label: "Female" },
+  { value: "other", label: "Other" },
+];
+
+const languageOptions = ["English", "Thai", "Chinese", "Japanese", "Korean", "Other"];
+
+const religionOptions = [
+  "Buddhism",
+  "Christianity",
+  "Islam",
+  "Hinduism",
+  "Judaism",
+  "Sikhism",
+  "No Religion",
+  "Other",
+];
+
+const countryCodeOptions = [
+  { value: "+66", label: "🇹🇭 +66" },
+  { value: "+1", label: "🇺🇸 +1" },
+  { value: "+44", label: "🇬🇧 +44" },
+  { value: "+65", label: "🇸🇬 +65" },
+  { value: "+81", label: "🇯🇵 +81" },
+];
+
+const inputClassName =
+  "rounded-xl border-border bg-card px-4 py-3 text-foreground placeholder:text-foreground/40 focus:border-primary focus:ring-primary/15";
+const labelClassName = "block text-sm font-medium text-foreground";
+const sectionDividerClassName = "h-px w-full bg-border";
+
+function Required() {
+  return <span className="ml-1 text-red-500">*</span>;
+}
+
+function SectionHeader({ title, description }: { title: string; description: string }) {
+  return (
+    <div className="space-y-2">
+      <h3 className="text-lg font-semibold tracking-tight text-foreground">{title}</h3>
+      <p className="text-sm leading-3 text-foreground/70">{description}</p>
+    </div>
+  );
+}
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) {
+    return null;
+  }
+
+  return (
+    <p role="alert" className="mt-1 text-sm text-red-600">
+      {message}
+    </p>
+  );
+}
+
+function SegmentedGender({ value, onChange }: { value: Gender; onChange: (value: Gender) => void }) {
+  return (
+    <div className="grid grid-cols-3 gap-2 p-1">
+      {genderOptions.map((option) => {
+        const isSelected = value === option.value;
+
+        return (
+          <button
+            key={option.value}
+            type="button"
+            role="radio"
+            aria-checked={isSelected}
+            onClick={() => onChange(option.value)}
+            className={[
+                "rounded-lg border px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-primary/15",
+                isSelected
+                    ? "border-primary bg-primary text-white shadow-sm"
+                    : "border-border bg-background text-foreground hover:border-primary/50",
+                ].join(" ")}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function ThemeSelect({
+  label,
+  required,
+  options,
+  placeholder,
+}: {
+  label: string;
+  required?: boolean;
+  options: string[];
+  placeholder: string;
+}) {
+  return (
+    <div>
+      <label className={labelClassName}>
+        {label}
+        {required ? <Required /> : null}
+      </label>
+
+      <div className="relative mt-2">
+        <select
+          className="h-9.5 w-full appearance-none rounded-xl border border-border bg-card pl-3 pr-10 text-sm text-foreground outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15"
+        >
+          <option value="">{placeholder}</option>
+
+          {options.map((option) => (
+            <option
+              key={option}
+              value={option.toLowerCase().replace(/\s+/g, "-")}
+            >
+              {option}
+            </option>
+          ))}
+        </select>
+
+        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+      </div>
+    </div>
+  );
+}
+
+function ThemeTextarea({
+  label,
+  required,
+  error,
+  ...props
+}: TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  label: string;
+  required?: boolean;
+  error?: string;
+}) {
+  return (
+    <div>
+      <label className={labelClassName}>
+        {label}
+        {required ? <Required /> : null}
+      </label>
+
+      <textarea
+        {...props}
+        className="mt-1 block w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-foreground/40 focus:border-primary focus:ring-4 focus:ring-primary/15"
+      />
+
+      <FieldError message={error} />
+    </div>
+  );
+}
+
+export function PatientForm() {
+  const {
+    register,
+    errors,
+    isValid,
+    isSubmitting,
+    isSubmitted,
+    submitError,
+    resetForm,
+    onSubmit,
+  } = usePatientForm();
+
+  const [gender, setGender] = useState<Gender>("male");
+  const [countryCode, setCountryCode] = useState("+66");
+
+  if (isSubmitted) {
+    return (
+      <div className="space-y-5">
+        <Alert
+          variant="success"
+          title="Registration Submitted"
+          className="border-border bg-card text-foreground"
+        >
+          Thank you. Your patient registration has been submitted successfully.
+        </Alert>
+
+        <div className="flex justify-center">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={resetForm}
+            className="min-h-12 rounded-xl border-border bg-card px-6 text-foreground hover:bg-background"
+          >
+            Register Another Patient
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form className="space-y-5" onSubmit={onSubmit} noValidate>
+      {submitError ? (
+        <Alert
+          variant="error"
+          title="Submission Failed"
+          className="border-border bg-card text-foreground"
+        >
+          {submitError}
+        </Alert>
+      ) : null}
+
+      <section className="space-y-5 ">
+        <SectionHeader
+          title="Personal Information"
+          description="Tell us a little about the patient so we can prepare the registration record."
+        />
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <Input
+            label={
+              <>
+                First Name
+                <Required />
+              </>
+            }
+            placeholder="Enter first name"
+            autoComplete="given-name"
+            {...register("firstName")}
+            error={errors.firstName?.message}
+            className={inputClassName}
+          />
+
+          <Input
+            label="Middle Name"
+            placeholder="Enter middle name"
+            autoComplete="additional-name"
+            className={inputClassName}
+          />
+
+          <Input
+            label={
+              <>
+                Last Name
+                <Required />
+              </>
+            }
+            placeholder="Enter last name"
+            autoComplete="family-name"
+            {...register("lastName")}
+            error={errors.lastName?.message}
+            className={inputClassName}
+          />
+
+          <Input
+            label={
+              <>
+                Date of Birth
+                <Required />
+              </>
+            }
+            type="date"
+            autoComplete="bday"
+            {...register("dateOfBirth")}
+            error={errors.dateOfBirth?.message}
+            className={inputClassName}
+          />
+
+          <div className="md:col-span-2">
+            <label className={labelClassName}>
+              Gender
+              <Required />
+            </label>
+
+            <div className="mt-1" role="radiogroup" aria-label="Gender">
+              <SegmentedGender value={gender} onChange={setGender} />
+            </div>
+          </div>
+
+          <ThemeSelect
+            label="Preferred Language"
+            options={languageOptions}
+            placeholder="Select preferred language"
+          />
+
+          <Input
+            label="Nationality"
+            placeholder="Enter nationality"
+            autoComplete="country-name"
+            className={inputClassName}
+          />
+
+          <ThemeSelect
+            label="Religion"
+            options={religionOptions}
+            placeholder="Select religion"
+          />
+        </div>
+      </section>
+
+      <div className={sectionDividerClassName} />
+
+      <section className="space-y-5 ">
+        <SectionHeader
+          title="Contact Information"
+          description="Provide the patient's contact details so the team can reach them quickly."
+        />
+
+        <div className="space-y-4">
+          <div>
+            <label className={labelClassName}>
+              Phone Number
+              <Required />
+            </label>
+
+            <div className="mt-1 grid h-10 grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-xl border border-border bg-card shadow-sm focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15">
+                <div className="relative flex items-center border-r border-border">
+                    <select
+                    value={countryCode}
+                    onChange={(event) => setCountryCode(event.target.value)}
+                    aria-label="Country code"
+                    className="h-full w-full appearance-none bg-card pl-3 pr-8 text-sm text-foreground outline-none"
+                    >
+                    {countryCodeOptions.map((option) => (
+                        <option key={option.value} value={option.value}>
+                        {option.label}
+                        </option>
+                    ))}
+                    </select>
+
+                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/50" />
+                </div>
+
+                <input
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    aria-invalid={errors.phone ? "true" : "false"}
+                    aria-describedby={errors.phone ? "phone-error" : undefined}
+                    placeholder={
+                    countryCode === "+66"
+                        ? "812345678 or 0812345678"
+                        : "Enter phone number"
+                    }
+                    {...register("phone")}
+                    className="h-full min-w-0 bg-card px-4 text-sm text-foreground outline-none placeholder:text-foreground/40"
+                />
+                </div>
+
+            <FieldError message={errors.phone?.message} />
+          </div>
+
+          <Input
+            label={
+              <>
+                Email
+                <Required />
+              </>
+            }
+            type="email"
+            placeholder="name@example.com"
+            autoComplete="email"
+            {...register("email")}
+            error={errors.email?.message}
+            className={inputClassName}
+          />
+
+          <ThemeTextarea
+            label="Address"
+            required
+            rows={4}
+            placeholder="Enter the patient's current address"
+            {...register("address")}
+            error={errors.address?.message}
+          />
+        </div>
+      </section>
+
+      <div className={sectionDividerClassName} />
+
+      <section >
+        <div className="space-y-5">
+          <SectionHeader
+            title="Emergency Contact (Optional)"
+            description="Add a contact person in case the care team needs to reach someone urgently."
+          />
+
+          <div className="rounded-2xl border border-border bg-background/60 p-4 sm:p-5">
+            <div className="grid gap-4 md:grid-cols-2">
+              <Input
+                label="Contact Name"
+                placeholder="Enter emergency contact name"
+                autoComplete="name"
+                className={inputClassName}
+              />
+
+              <Input
+                label="Relationship"
+                placeholder="e.g. Parent, Spouse, Sibling"
+                className={inputClassName}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <div className="flex gap-3">
+        <p className="text-[13px] font-medium text-foreground">
+          <span className="text-red-500">*</span> Required fields
+        </p>
+        <p className=" text-[13px]  text-slate-400">
+          Please complete the required fields before submitting the registration.
+        </p>
+      </div>
+
+      <Button
+        type="submit"
+        loading={isSubmitting}
+        disabled={!isValid}
+        className="h-12 w-full rounded-xl bg-primary px-6 text-[14px] font-semibold text-foreground hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-primary/70"
+      >
+        Submit Registration
+      </Button>
+    </form>
+  );
+}
