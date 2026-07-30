@@ -99,11 +99,13 @@ function ThemeSelect({
   required,
   options,
   placeholder,
+  register
 }: {
   label: string;
   required?: boolean;
   options: string[];
   placeholder: string;
+  register?: ReturnType<typeof usePatientForm>["register"] extends (...args: any) => infer R ? R : never;
 }) {
   return (
     <div>
@@ -114,6 +116,7 @@ function ThemeSelect({
 
       <div className="relative mt-2">
         <select
+          {...register}
           className="h-9.5 w-full appearance-none rounded-xl border border-border bg-card pl-3 pr-10 text-sm text-foreground outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15"
         >
           <option value="">{placeholder}</option>
@@ -164,6 +167,8 @@ function ThemeTextarea({
 export function PatientForm() {
   const {
     register,
+    watch,
+    setValue,
     errors,
     isValid,
     isSubmitting,
@@ -173,7 +178,7 @@ export function PatientForm() {
     onSubmit,
   } = usePatientForm();
 
-  const [gender, setGender] = useState<Gender>("male");
+  const gender = watch("gender");
   const [countryCode, setCountryCode] = useState("+66");
 
   if (isSubmitted) {
@@ -238,6 +243,8 @@ export function PatientForm() {
             label="Middle Name"
             placeholder="Enter middle name"
             autoComplete="additional-name"
+            {...register("middleName")}
+            error={errors.middleName?.message}
             className={inputClassName}
           />
 
@@ -276,7 +283,18 @@ export function PatientForm() {
             </label>
 
             <div className="mt-1" role="radiogroup" aria-label="Gender">
-              <SegmentedGender value={gender} onChange={setGender} />
+              <SegmentedGender
+              value={gender}
+              onChange={(value) =>
+                setValue("gender", value, {
+                  shouldDirty: true,
+                  shouldTouch: true,
+                  shouldValidate: true,
+                })
+              }
+            />
+
+            <input type="hidden" {...register("gender")} />
             </div>
           </div>
 
@@ -284,12 +302,15 @@ export function PatientForm() {
             label="Preferred Language"
             options={languageOptions}
             placeholder="Select preferred language"
+            register={register("preferredLanguage")}
           />
 
           <Input
             label="Nationality"
             placeholder="Enter nationality"
             autoComplete="country-name"
+            {...register("nationality")}
+            error={errors.nationality?.message}
             className={inputClassName}
           />
 
@@ -297,6 +318,7 @@ export function PatientForm() {
             label="Religion"
             options={religionOptions}
             placeholder="Select religion"
+            register={register("religion")}
           />
         </div>
       </section>
@@ -342,7 +364,7 @@ export function PatientForm() {
                     aria-describedby={errors.phone ? "phone-error" : undefined}
                     placeholder={
                     countryCode === "+66"
-                        ? "812345678 or 0812345678"
+                        ? "0812345678"
                         : "Enter phone number"
                     }
                     {...register("phone")}
@@ -394,12 +416,14 @@ export function PatientForm() {
                 label="Contact Name"
                 placeholder="Enter emergency contact name"
                 autoComplete="name"
+                {...register("emergencyContactName")}
                 className={inputClassName}
               />
 
               <Input
                 label="Relationship"
                 placeholder="e.g. Parent, Spouse, Sibling"
+                {...register("emergencyContactRelationship")}
                 className={inputClassName}
               />
             </div>

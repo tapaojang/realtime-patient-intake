@@ -29,6 +29,13 @@ function upsertPatientBySessionId(existingPatients: Map<string, Patient>, nextPa
     address: nextPatient.address,
     status: nextPatient.status,
     lastUpdated: nextPatient.lastUpdated,
+    middleName: nextPatient.middleName,
+    gender: nextPatient.gender,
+    preferredLanguage: nextPatient.preferredLanguage,
+    nationality: nextPatient.nationality,
+    emergencyContactName: nextPatient.emergencyContactName,
+    emergencyContactRelationship: nextPatient.emergencyContactRelationship,
+    religion: nextPatient.religion,
   });
 
   return nextPatients;
@@ -77,6 +84,13 @@ export function useRealtimePatients() {
           address: row.address,
           status: row.status,
           lastUpdated: row.lastUpdated,
+          middleName: row.middleName,
+            gender: row.gender,
+            preferredLanguage: row.preferredLanguage,
+            nationality: row.nationality,
+            emergencyContactName: row.emergencyContactName,
+            emergencyContactRelationship: row.emergencyContactRelationship,
+            religion: row.religion,
         });
       }
 

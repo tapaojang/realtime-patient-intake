@@ -1,4 +1,4 @@
-import type { PatientFormValues } from "@/types/patient";
+import type { PatientFormValues } from "@/lib/validations/patientSchema";
 
 import { supabase } from "@/lib/supabase/client";
 

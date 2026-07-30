@@ -52,8 +52,22 @@ function FieldRow({ label, value }: { label: string; value: string }) {
   );
 }
 
+function formatGender(gender: Patient["gender"]) {
+  switch (gender) {
+    case "male":
+      return "Male";
+    case "female":
+      return "Female";
+    case "other":
+      return "Other";
+    default:
+      return "-";
+  }
+}
+
 export function PatientCard({ patient }: PatientCardProps) {
-  const { displayStatus, secondsSinceUpdate } = usePatientStatus(patient.lastUpdated, patient.status);
+  const { displayStatus, secondsSinceUpdate } = usePatientStatus(
+    patient.lastUpdated, patient.status);
   const displayAddress = patient.address?.trim() ? patient.address : "-";
 
   return (
@@ -61,7 +75,10 @@ export function PatientCard({ patient }: PatientCardProps) {
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h2 className="truncate text-lg font-semibold tracking-tight text-slate-900">
-            {patient.firstName} {patient.lastName}
+            {patient.firstName}
+            {patient.middleName ? ` ${patient.middleName}` : ""}
+            {" "}
+            {patient.lastName}
           </h2>
           <p className="mt-1 text-sm text-slate-500">Patient record</p>
         </div>
@@ -69,10 +86,40 @@ export function PatientCard({ patient }: PatientCardProps) {
       </div>
 
       <dl className="mt-5 space-y-3">
+        <FieldRow label="Gender" value={formatGender(patient.gender)} />
+        <FieldRow
+          label="Date of Birth"
+          value={formatDateOfBirth(patient.dateOfBirth)}
+        />
         <FieldRow label="Phone" value={patient.phone} />
         <FieldRow label="Email" value={patient.email} />
         <FieldRow label="Date of birth" value={formatDateOfBirth(patient.dateOfBirth)} />
         <FieldRow label="Address" value={displayAddress} />
+
+        <FieldRow
+          label="Language"
+          value={patient.preferredLanguage || "-"}
+        />
+
+        <FieldRow
+          label="Nationality"
+          value={patient.nationality || "-"}
+        />
+
+        <FieldRow
+          label="Religion"
+          value={patient.religion || "-"}
+        />
+
+        <FieldRow
+          label="Emergency Contact"
+          value={patient.emergencyContactName || "-"}
+        />
+
+        <FieldRow
+          label="Relationship"
+          value={patient.emergencyContactRelationship || "-"}
+        />
       </dl>
 
       <p className="mt-4 text-xs text-slate-500">

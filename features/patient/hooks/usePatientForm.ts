@@ -9,10 +9,12 @@ import { patientFormSchema } from "@/lib/validations/patientSchema";
 import {
   markPatientSubmitted,
   upsertPatientDraft,
-} from "@/services/patientService";
-import type { PatientFormValues } from "@/types/patient";
+} from "@/features/patient/services/patientService";
+import type { PatientFormValues } from "@/lib/validations/patientSchema";
 
-function normalizeDraftValues(values: PatientFormValues): Partial<PatientFormValues> {
+function normalizeValues<T extends Record<string, unknown>>(
+  values: T,
+): Partial<T> {
   return Object.fromEntries(
     Object.entries(values).flatMap(([key, value]) => {
       if (value === "") {
@@ -21,94 +23,115 @@ function normalizeDraftValues(values: PatientFormValues): Partial<PatientFormVal
 
       return [[key, value]];
     }),
-  ) as Partial<PatientFormValues>;
+  ) as Partial<T>;
 }
 
 export function usePatientForm() {
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState<string | undefined>();
-  const sessionIdRef = useRef<string | null>(null);
+  const [submitError, setSubmitError] = useState<string>();
 
-  if (!sessionIdRef.current) {
-    sessionIdRef.current = crypto.randomUUID();
-  }
+  const [sessionId, setSessionId] = useState(() => crypto.randomUUID());
 
-  const sessionId = sessionIdRef.current;
-
-  const form = useForm<PatientFormValues, any, PatientFormValues>({
-    resolver: zodResolver(patientFormSchema) as any,
+  const form = useForm<PatientFormValues>({
+    resolver: zodResolver(patientFormSchema),
     mode: "onChange",
     defaultValues: {
       firstName: "",
+      middleName: "",
       lastName: "",
+ 
+      dateOfBirth: "",
+      gender: "male",
+ 
       phone: "",
       email: "",
-      dateOfBirth: "",
       address: "",
+ 
+      preferredLanguage: "",
+      nationality: "",
+ 
+      emergencyContactName: "",
+      emergencyContactRelationship: "",
+ 
+      religion: "",
     },
   });
 
-  const { watch, handleSubmit, register, control, reset, formState } = form;
+  const {
+    watch,
+    setValue,
+    handleSubmit,
+    register,
+    control,
+    reset,
+    formState,
+  } = form;
+
   const { errors, isValid, isSubmitting } = formState;
 
   const watchedValues = watch();
-  const draftValues = useMemo(() => normalizeDraftValues(watchedValues), [watchedValues]);
 
-  const partialValidation = useMemo(() => {
-    return patientFormSchema.partial().safeParse(draftValues);
-  }, [draftValues]);
+  const draftValues = useMemo(
+    () => normalizeValues(watchedValues),
+    [watchedValues],
+  );
+
+  const partialValidation = useMemo(
+    () => patientFormSchema.partial().safeParse(draftValues),
+    [draftValues],
+  );
 
   useEffect(() => {
-    if (isSubmitted) {
-      return;
-    }
-
-    if (Object.keys(draftValues).length === 0) {
-      return;
-    }
-
-    if (!partialValidation.success) {
-      return;
-    }
-
+    if (isSubmitted) return;
+    if (Object.keys(draftValues).length === 0) return;
+    if (!partialValidation.success) return;
+ 
     const timeoutId = window.setTimeout(() => {
-      void upsertPatientDraft(sessionId, partialValidation.data).then((result) => {
-        if (!result.success) {
-          setSubmitError(result.error ?? "Failed to save patient draft");
-          return;
-        }
-
-        setSubmitError(undefined);
-      });
+      void upsertPatientDraft(sessionId, partialValidation.data).then(
+        (result) => {
+          if (!result.success) {
+            setSubmitError(result.error ?? "Failed to save patient draft");
+            return;
+          }
+ 
+          setSubmitError(undefined);
+        },
+      );
     }, 400);
-
+ 
     return () => window.clearTimeout(timeoutId);
-  }, [draftValues, isSubmitted, partialValidation, sessionId]);
-
+  }, [draftValues, partialValidation, isSubmitted, sessionId]);
+ 
   const resetForm = useCallback(() => {
-    setIsSubmitted(false);
-    setSubmitError(undefined);
-    reset();
-  }, [reset]);
+      setIsSubmitted(false);
+      setSubmitError(undefined);
+      setSessionId(crypto.randomUUID());
+      reset();
+    }, [reset]);
 
   const submitHandler: SubmitHandler<PatientFormValues> = async (values) => {
     setSubmitError(undefined);
-
-    const result = await markPatientSubmitted(sessionId, values);
-
+ 
+    const normalizedValues = normalizeValues(values);
+ 
+    const result = await markPatientSubmitted(
+      sessionId,
+      normalizedValues as PatientFormValues,
+    );
+ 
     if (!result.success) {
       setSubmitError(result.error ?? "Failed to submit patient form");
       return;
     }
-
+ 
     setIsSubmitted(true);
   };
-
-  const onSubmit = handleSubmit(submitHandler);
 
   return {
     register,
     control,
+    watch,
+    setValue,
     handleSubmit,
     errors,
     isValid,
@@ -116,6 +139,6 @@ export function usePatientForm() {
     isSubmitted,
     submitError,
     resetForm,
-    onSubmit,
+    onSubmit: handleSubmit(submitHandler),
   };
 }

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { PatientFormValues } from "@/types/patient";
+const optionalTrimmedString = z.string().trim().optional();
 
 // Names must be at least 2 characters and contain letters/spaces only.
 const nameSchema = z
@@ -8,6 +8,8 @@ const nameSchema = z
   .trim()
   .min(2, "Must be at least 2 characters long")
   .regex(/^[\p{L}\s]+$/u, "Only letters and spaces are allowed");
+
+const optionalNameSchema = nameSchema.optional();
 
 // Thai mobile numbers must be local format (e.g. 0812345678) or +66 format.
 const phoneSchema = z
@@ -55,28 +57,33 @@ const dateOfBirthSchema = z
   }, "Age must be between 0 and 120 years");
 
 // Address is optional; normalize an empty textarea value to undefined and cap length at 200 chars.
-const addressSchema = z.preprocess(
-  (value) => (value === "" ? undefined : value),
-  z.string().trim().max(200, "Address must be 200 characters or fewer").optional(),
-);
+const addressSchema = z
+  .string()
+  .trim()
+  .min(1, "Address is required")
+  .max(200, "Address must be 200 characters or fewer");
 
 export const patientFormSchema = z.object({
   firstName: nameSchema,
+  middleName: optionalNameSchema,
   lastName: nameSchema,
   phone: phoneSchema,
   email: emailSchema,
   dateOfBirth: dateOfBirthSchema,
+  gender: z.enum(["male", "female", "other"], {
+    error: "Please select a gender",
+  }),
   address: addressSchema,
+
+  preferredLanguage: optionalTrimmedString,
+
+  nationality: optionalTrimmedString,
+
+  emergencyContactName: optionalNameSchema,
+
+  emergencyContactRelationship: optionalTrimmedString,
+
+  religion: optionalTrimmedString,
 });
 
-export type PatientFormSchema = z.infer<typeof patientFormSchema>;
-
-type Assert<T extends true> = T;
-type IsExact<T, U> =
-  (<G>() => G extends T ? 1 : 2) extends <G>() => G extends U ? 1 : 2
-    ? (<G>() => G extends U ? 1 : 2) extends <G>() => G extends T ? 1 : 2
-      ? true
-      : false
-    : false;
-
-type _PatientFormSchemaMatchesValues = Assert<IsExact<PatientFormSchema, PatientFormValues>>;
+export type PatientFormValues = z.infer<typeof patientFormSchema>;
