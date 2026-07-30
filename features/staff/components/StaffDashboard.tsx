@@ -76,13 +76,6 @@ export function StaffDashboard() {
   return (
     <section className="space-y-6">
 
-        {/* --- Summary Cards --- */}
-        <div className="grid gap-6 sm:grid-cols-3">
-          <StatCard title="Total Registrations" value={stats.total} icon={Users} colorClass="bg-blue-50 text-blue-600" />
-          <StatCard title="Drafts (Active)" value={stats.active} icon={FileEdit} colorClass="bg-amber-50 text-amber-600" />
-          <StatCard title="Completed (Submitted)" value={stats.completed} icon={CheckCircle2} colorClass="bg-green-50 text-green-600" />
-        </div>
-
       {/* Header Card */}
       <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white px-6 py-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
@@ -98,14 +91,6 @@ export function StaffDashboard() {
             </p>
           </div>
         </div>
-
-
-      {showWarning && (
-        <div className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-700 shadow-sm">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-500" />
-          <div className="text-sm font-medium">{error ?? "Connection unavailable."}</div>
-        </div>
-      )}
 
         {/* Live Status Badge */}
         <div 
@@ -139,8 +124,17 @@ export function StaffDashboard() {
         </div>
       )}
 
+
+        {/* --- Summary Cards --- */}
+        <div className="grid gap-6 sm:grid-cols-3">
+          <StatCard title="Total Registrations" value={stats.total} icon={Users} colorClass="bg-blue-50 text-blue-600" />
+          <StatCard title="Drafts (Active)" value={stats.active} icon={FileEdit} colorClass="bg-amber-50 text-amber-600" />
+          <StatCard title="Completed (Submitted)" value={stats.completed} icon={CheckCircle2} colorClass="bg-sky-50 text-sky-600" />
+        </div>
+
+
       {/* Main Content Area */}
-      <div className="relative min-h-[400px]">
+      <div className="relative min-h-100">
         {isLoading ? (
           <LoadingTable />
         ) : patients.length === 0 ? (

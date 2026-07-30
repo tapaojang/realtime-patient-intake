@@ -42,7 +42,7 @@ export function PatientTableRow({ patient, onViewDetail }: PatientTableRowProps)
 
       <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-600">{patient.phone}</td>
 
-      <td className="max-w-[14rem] truncate px-4 py-4 text-sm text-slate-600">{patient.email}</td>
+      <td className="max-w-56 truncate px-4 py-4 text-sm text-slate-600">{patient.email}</td>
 
       <td className="whitespace-nowrap px-4 py-4">
         <StatusBadge status={displayStatus} />
@@ -56,7 +56,7 @@ export function PatientTableRow({ patient, onViewDetail }: PatientTableRowProps)
         <button
           type="button"
           onClick={() => onViewDetail(patient)}
-          className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+          className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 cursor-pointer transition hover:border-slate-300 hover:bg-slate-50"
         >
           View
         </button>

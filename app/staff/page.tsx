@@ -1,12 +1,20 @@
 import { StaffDashboard } from "@/features/staff/components";
-
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 export default function StaffPage() {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-slate-50 px-4 py-20 sm:px-6 lg:px-8">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
         <header className="space-y-2">
+            <Link
+                    href="/"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-primary"
+                >
+                    <ArrowLeft className="h-4 w-4" />
+                    Back to Home
+            </Link>
           <h1 className="text-3xl font-semibold tracking-tight text-primary">
-            Staff Dashboard — Real-time Patient Intake
+            Staff Dashboard 
           </h1>
         </header>
 

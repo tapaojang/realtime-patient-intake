@@ -26,7 +26,7 @@ export function PatientTable({ patients }: PatientTableProps) {
     <>
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] border-collapse">
+          <table className="w-full min-w-180 border-collapse">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50/60 text-left">
                 <th className="whitespace-nowrap py-3 pl-5 pr-4 text-xs font-medium uppercase tracking-wide text-slate-500">

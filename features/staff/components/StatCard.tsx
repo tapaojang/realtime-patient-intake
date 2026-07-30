@@ -2,8 +2,13 @@
 
 export function StatCard({ title, value, icon: Icon, trend, colorClass }: any) {
   return (
-    <div className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-      <div className="flex items-start justify-between">
+    <div className="flex gap-8 rounded-3xl justify-between border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="mt-1">
+        <p className=" text-sm font-medium text-slate-700">{title}</p>
+        <h3 className="mt-2 text-2xl font-bold text-slate-900">{value}</h3>
+      </div>
+
+      <div className="flex items-start justify-between mt-2">
         <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${colorClass}`}>
           <Icon className="h-6 w-6" />
         </div>
@@ -12,10 +17,6 @@ export function StatCard({ title, value, icon: Icon, trend, colorClass }: any) {
             {trend}
           </span>
         )}
-      </div>
-      <div className="mt-4">
-        <h3 className="text-3xl font-bold text-slate-900">{value}</h3>
-        <p className="mt-1 text-sm font-medium text-slate-500">{title}</p>
       </div>
     </div>
   );
