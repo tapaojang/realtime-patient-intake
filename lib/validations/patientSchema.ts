@@ -9,7 +9,7 @@ const nameSchema = z
   .min(2, "Must be at least 2 characters long")
   .regex(/^[\p{L}\s]+$/u, "Only letters and spaces are allowed");
 
-const optionalNameSchema = nameSchema.optional();
+const optionalNameSchema = z.literal("").or(nameSchema).optional();
 
 // Thai mobile numbers must be local format (e.g. 0812345678) or +66 format.
 const phoneSchema = z

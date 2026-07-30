@@ -67,7 +67,7 @@ export function usePatientForm() {
     formState,
   } = form;
 
-  const { errors, isValid, isSubmitting } = formState;
+  const { errors, isValid, isSubmitting, isDirty } = formState;
 
   const watchedValues = watch();
 
@@ -82,6 +82,7 @@ export function usePatientForm() {
   );
 
   useEffect(() => {
+    if (!isDirty) return;
     if (isSubmitted) return;
     if (Object.keys(draftValues).length === 0) return;
     if (!partialValidation.success) return;
@@ -100,7 +101,7 @@ export function usePatientForm() {
     }, 400);
  
     return () => window.clearTimeout(timeoutId);
-  }, [draftValues, partialValidation, isSubmitted, sessionId]);
+  }, [draftValues, partialValidation, isSubmitted, sessionId, isDirty]);
  
   const resetForm = useCallback(() => {
       setIsSubmitted(false);
