@@ -8,11 +8,11 @@ export default function Home() {
 
       <main className="z-10 w-full max-w-5xl">
         <div className="mb-12 text-center md:mb-16">
-          <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl">
+          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl md:text-3xl">
             Patient Registration <span className="text-primary">System</span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-500 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-xl text-base text-slate-500 sm:text-sm">
             Please select the portal you want to access. Manage patient records efficiently or complete your pre-arrival registration seamlessly.
           </p>
         </div>
@@ -23,50 +23,49 @@ export default function Home() {
             href="/staff"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 sm:p-8 md:p-10"
+            className="group relative flex flex-col overflow-hidden rounded-2xl border border-dashed bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg"
           >
             <div className="flex items-start justify-between">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white sm:h-16 sm:w-16">
-                <ShieldUser className="h-7 w-7 sm:h-8 sm:w-8" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                <ShieldUser className="h-6 w-6" />
               </div>
-              
-              <div className="rounded-full bg-slate-100 p-2 text-slate-400 transition-all duration-300 group-hover:bg-primary/10 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1">
-                <ArrowUpRight className="h-5 w-5" />
+
+              <div className="rounded-full bg-slate-100 p-1.5 text-slate-400 transition-all duration-300 group-hover:bg-primary/10 group-hover:text-primary">
+                <ArrowUpRight className="h-4 w-4" />
               </div>
             </div>
 
-            <div className="mt-8">
-              <h2 className="text-xl font-bold text-foreground sm:text-2xl">
+            <div className="mt-5">
+              <h2 className="text-base font-bold text-foreground">
                 Staff Portal
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-500 sm:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-slate-500">
                 Monitor patient registrations, manage records, and oversee hospital operations in real time.
               </p>
             </div>
           </a>
 
-          {/* Patient Portal Card */}
           <a
             href="/patient"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/5 sm:p-8 md:p-10"
+            className="group relative flex flex-col overflow-hidden rounded-2xl border border-dashed bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/50 hover:shadow-lg"
           >
             <div className="flex items-start justify-between">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white sm:h-16 sm:w-16">
-                <UserRound className="h-7 w-7 sm:h-8 sm:w-8" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white">
+                <UserRound className="h-6 w-6" />
               </div>
-              
-              <div className="rounded-full bg-slate-100 p-2 text-slate-400 transition-all duration-300 group-hover:bg-blue-50 group-hover:text-blue-600 group-hover:translate-x-1 group-hover:-translate-y-1">
-                <ArrowUpRight className="h-5 w-5" />
+
+              <div className="rounded-full bg-slate-100 p-1.5 text-slate-400 transition-all duration-300 group-hover:bg-blue-50 group-hover:text-blue-600">
+                <ArrowUpRight className="h-4 w-4" />
               </div>
             </div>
 
-            <div className="mt-8">
-              <h2 className="text-xl font-bold text-foreground sm:text-2xl">
+            <div className="mt-5">
+              <h2 className="text-base font-bold text-foreground">
                 Patient Portal
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-500 sm:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-slate-500">
                 Complete your registration forms and update your personal information before arriving at the hospital.
               </p>
             </div>

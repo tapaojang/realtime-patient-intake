@@ -1,45 +1,18 @@
-"use client";
+import * as React from "react"
 
-import { forwardRef, type TextareaHTMLAttributes } from "react";
+import { cn } from "@/lib/utils"
 
-type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
-  label: string;
-  error?: string;
-  helperText?: string;
-};
-
-export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
-  { label, error, helperText, id, className = "", ...props },
-  ref,
-) {
-  const generatedId = id ?? props.name;
-  const errorId = error ? `${generatedId}-error` : undefined;
-  const helperId = helperText ? `${generatedId}-helper` : undefined;
-  const describedBy = [helperId, errorId].filter(Boolean).join(" ") || undefined;
-
+function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
   return (
-    <div className="space-y-1.5">
-      <label htmlFor={generatedId} className="block text-sm font-medium text-slate-700">
-        {label}
-      </label>
-      <textarea
-        ref={ref}
-        id={generatedId}
-        aria-invalid={error ? "true" : "false"}
-        aria-describedby={describedBy}
-        className={`block min-h-28 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-slate-900 focus:ring-4 focus:ring-slate-200 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 ${className}`}
-        {...props}
-      />
-      {helperText ? (
-        <p id={helperId} className="text-sm text-slate-500">
-          {helperText}
-        </p>
-      ) : null}
-      {error ? (
-        <p id={errorId} role="alert" className="text-sm text-red-600">
-          {error}
-        </p>
-      ) : null}
-    </div>
-  );
-});
+    <textarea
+      data-slot="textarea"
+      className={cn(
+        "flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Textarea }

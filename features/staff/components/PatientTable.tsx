@@ -6,6 +6,7 @@ import type { Patient } from "@/types/patient";
 
 import { PatientDetailModal } from "./PatientDetailModal";
 import { PatientTableRow } from "./PatientTableRow";
+import { Card } from "@/components/ui/card";
 
 type PatientTableProps = {
   patients: Patient[];
@@ -16,41 +17,41 @@ export function PatientTable({ patients }: PatientTableProps) {
 
   if (patients.length === 0) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-        <p className="text-sm text-slate-500">No patients yet. New registrations will show up here.</p>
-      </div>
+      <Card className="rounded-2xl border border-border bg-card p-10 text-center shadow-sm">
+        <p className="text-sm text-muted-foreground">No patients yet. New registrations will show up here.</p>
+      </Card>
     );
   }
 
   return (
     <>
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <Card className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-180 border-collapse">
+          <table className="w-full min-w-[720px] border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/60 text-left">
-                <th className="whitespace-nowrap py-3 pl-5 pr-4 text-xs font-medium uppercase tracking-wide text-slate-500">
+              <tr className="border-b border-border bg-muted/40 text-left">
+                <th className="whitespace-nowrap py-3.5 pl-5 pr-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Patient Name
                 </th>
-                <th className="whitespace-nowrap px-4 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                <th className="whitespace-nowrap px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Phone
                 </th>
-                <th className="whitespace-nowrap px-4 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                <th className="whitespace-nowrap px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Email
                 </th>
-                <th className="whitespace-nowrap px-4 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                <th className="whitespace-nowrap px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Status
                 </th>
-                <th className="whitespace-nowrap px-4 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                <th className="whitespace-nowrap px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Last Updated
                 </th>
-                <th className="whitespace-nowrap py-3 pl-4 pr-5 text-right text-xs font-medium uppercase tracking-wide text-slate-500">
+                <th className="whitespace-nowrap py-3.5 pl-4 pr-5 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Detail
                 </th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody className="divide-y divide-border">
               {patients.map((patient) => (
                 <PatientTableRow
                   key={patient.id}
@@ -61,7 +62,7 @@ export function PatientTable({ patients }: PatientTableProps) {
             </tbody>
           </table>
         </div>
-      </div>
+      </Card>
 
       {selectedPatient ? (
         <PatientDetailModal
