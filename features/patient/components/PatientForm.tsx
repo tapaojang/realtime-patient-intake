@@ -86,7 +86,7 @@ function SegmentedGender({ value, onChange }: { value: Gender; onChange: (value:
             aria-checked={isSelected}
             onClick={() => onChange(option.value)}
             className={[
-              "rounded-lg px-3 py-2.5 text-xs sm:text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-primary/15 min-h-10 flex items-center justify-center",
+              "rounded-lg px-3 py-2.5 text-xs sm:text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-primary/15 min-h-10 flex items-center justify-center cursor-pointer ",
               isSelected
                 ? "border-primary bg-primary text-primary-foreground shadow-sm"
                 : "border-transparent bg-background text-foreground hover:border-primary/50",
@@ -123,7 +123,7 @@ function ThemeSelect({
       <div className="relative">
         <select
           {...register}
-          className="h-11 w-full appearance-none rounded-xl border border-border bg-card pl-3 pr-10 text-base sm:text-sm text-foreground outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15"
+          className="h-11 w-full appearance-none rounded-xl border border-border bg-card pl-3 pr-10 text-base sm:text-sm text-foreground outline-none transition cursor-pointer focus:border-primary focus:ring-4 focus:ring-primary/15"
         >
           <option value="">{placeholder}</option>
 
@@ -291,7 +291,7 @@ export function PatientForm() {
                       type="button"
                       variant="outline"
                       className={cn(
-                        "h-11 w-full justify-start rounded-xl border-border bg-card px-4 text-left font-normal",
+                        "h-11 w-full justify-start rounded-xl border-border bg-card px-4 text-left font-normal cursor-pointer",
                         !watch("dateOfBirth") && "text-foreground/40"
                       )}
                     >
@@ -398,7 +398,7 @@ export function PatientForm() {
                     value={countryCode}
                     onChange={(event) => setCountryCode(event.target.value)}
                     aria-label="Country code"
-                    className="h-full w-full appearance-none bg-card pl-2 sm:pl-3 pr-7 sm:pr-8 text-xs sm:text-sm text-foreground outline-none"
+                    className="h-full w-full appearance-none bg-card pl-2 sm:pl-3 pr-7 sm:pr-8 text-xs sm:text-sm text-foreground outline-none cursor-pointer"
                   >
                     {countryCodeOptions.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -498,7 +498,7 @@ export function PatientForm() {
           type="submit"
           loading={isSubmitting}
           disabled={!isValid}
-          className="h-12 w-full rounded-xl bg-primary px-6 text-sm sm:text-[14px] font-semibold text-primary-foreground hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-primary/70 transition-all"
+          className="h-12 w-full rounded-xl bg-primary px-6 text-sm sm:text-[14px] font-semibold text-primary-foreground hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-primary/70 transition-all cursor-pointer"
         >
           Submit Registration
         </Button>
