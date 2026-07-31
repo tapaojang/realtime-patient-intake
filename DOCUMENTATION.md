@@ -11,21 +11,15 @@ The `patients` table is defined as a SQL migration under `supabase/migrations/`,
 Best for team workflows or multiple environments (local/staging/prod), since everything is tracked as code.
 
 ```bash
-# 1. Install the CLI (skip if already installed)
-npm install -g supabase
-
-# 2. Log in — opens a browser to authorize once
+# 1. Log in — opens a browser to authorize once
 supabase login
 
-# 3. Link this repo to your Supabase project
+# 2. Link this repo to your Supabase project
 # project-ref is found in Dashboard → Project Settings → General → Reference ID
 supabase link --project-ref <your-project-ref>
 
-# 4. Push all pending migrations in supabase/migrations/
+# 3. Push all pending migrations in supabase/migrations/
 supabase db push
-
-# 5. (optional) confirm which migrations have been applied
-supabase migration list
 ```
 
 `supabase db push` reads every file under `supabase/migrations/` that hasn't been applied yet (tracked by the timestamp prefix) and runs them in order.
@@ -42,15 +36,11 @@ Best for solo development or quick prototyping without installing the CLI.
 6. Verify: go to **Table Editor** and confirm the `patients` table exists with all expected columns
 7. Verify Realtime: go to **Database → Replication** and confirm `patients` is listed under the `supabase_realtime` publication (the migration already includes the `alter publication` statement, but it's worth double-checking)
 
-> ⚠️ Option B doesn't track which migrations have already run. If multiple people on the team apply migrations manually through the SQL Editor, schemas can drift out of sync between environments. Stick to Option B for solo work or quick demos, and move to Option A (CLI) once the team grows.
-
 The migration:
 - Creates the `patients` table matching `types/patient.ts` and `patientSchema.ts` (including `gender`/`status` enums)
 - Adds a trigger to auto-update `last_updated` on every row change
 - Enables Row Level Security with policies for insert (patient submits), select and update (staff dashboard)
 - Adds the table to the `supabase_realtime` publication so `useRealtimePatients` receives live events
-
-> ⚠️ **Auth note:** the current RLS policies allow the `anon` role to insert, read, and update — there's no auth layer yet, so anyone with the anon key can do all three. This is fine for local development/demo, but before shipping to real patients, add Supabase Auth for staff and scope the select/update policies to `authenticated` users with a staff role, keeping insert open to `anon` for patient-facing submissions.
 
 ## Project Structure
 
@@ -106,8 +96,6 @@ types/
 | `lib/` | shared infrastructure (supabase client, validation, generic utils) |
 | `types/` | shared TypeScript types used across features |
 | `supabase/migrations/` | database schema as version-controlled SQL — not touched by app code at runtime |
-
-Each folder's `index.ts` acts as a **barrel export**, keeping external imports short and clean, e.g. `import { PatientForm } from '@/features/patient'`
 
 ## Component Architecture
 
@@ -170,7 +158,3 @@ This is a frontend-only app by design (see README); there's no Next.js API layer
 - Each feature exposes its own `index.ts` as its public API — avoid deep imports across features (e.g. `features/staff/components/PatientCard` from outside); import through `features/staff` instead
 - Validation schemas live together under `lib/validations/`, not scattered inside components
 - There is a single Supabase client instance at `lib/supabase/client.ts` — don't create additional instances elsewhere
-
-## TODO / Notes
-
-- _Add deployment notes, testing strategy, or error handling conventions as the project evolves_

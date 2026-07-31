@@ -27,6 +27,8 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000)
+Deployed Project [http://localhost:3000](http://localhost:3000)
+
 
 - `/patient` — patient intake form
 - `/staff` — dashboard showing patient list/status in realtime
@@ -46,6 +48,3 @@ The database schema lives in `supabase/migrations/` and needs to be applied befo
 
 For architecture, project structure, conventions, and the realtime data flow, see [DOCUMENTATION.md](./DOCUMENTATION.md).
 
-## Deploy on Vercel
-
-The easiest way to deploy this app is with the [Vercel Platform](https://vercel.com/new). See the [Next.js deployment docs](https://nextjs.org/docs/app/building-your-application/deploying) for details.
