@@ -11,7 +11,7 @@ import {
   Alert as ShadcnAlert,
   AlertTitle,
   AlertDescription,
-} from "../../../components/ui/alert";
+} from "@/components/ui/alert";
 
 type AlertVariant = "success" | "error" | "info";
 

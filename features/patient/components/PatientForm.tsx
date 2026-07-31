@@ -2,7 +2,9 @@
 
 import { useState, type TextareaHTMLAttributes } from "react";
 
-import { Button, Calendar, Popover, PopoverContent, PopoverTrigger } from "@/components/ui";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { usePatientForm } from "@/features/patient/hooks";
 
 import { ChevronDown, CalendarIcon, CheckCircle2 } from "lucide-react";
