@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, type SubmitHandler } from "react-hook-form";
+import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
 
 import { patientFormSchema } from "@/lib/validations/patientSchema";
 import {
@@ -69,7 +69,7 @@ export function usePatientForm() {
 
   const { errors, isValid, isSubmitting, isDirty } = formState;
 
-  const watchedValues = watch();
+  const watchedValues = useWatch({ control });
 
   const draftValues = useMemo(
     () => normalizeValues(watchedValues),

@@ -1,6 +1,15 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { ElementType, ReactNode } from "react";
 
-export function StatCard({ title, value, icon: Icon, trend, colorClass }: any) {
+interface StatCardProps {
+  title: string;
+  value: string | number;
+  icon: ElementType;
+  trend?: ReactNode; // supports both string like "+12%" or React icons/elements
+  colorClass?: string;
+}
+
+export function StatCard({ title, value, icon: Icon, trend, colorClass }: StatCardProps) {
   return (
     <Card className="rounded-2xl border-border bg-card p-2 shadow-sm transition-all hover:shadow-md">
       <CardContent className="flex items-center justify-between px-2 py-1 sm:px-4">

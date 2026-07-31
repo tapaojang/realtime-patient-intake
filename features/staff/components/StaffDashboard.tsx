@@ -11,10 +11,10 @@ import {
 } from "lucide-react";
 
 import { PatientTable } from "./PatientTable";
-import { useState, useMemo } from "react";
 import { StatCard } from "./StatCard";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { useMemo } from "react";
 
 function LoadingTable() {
   return (

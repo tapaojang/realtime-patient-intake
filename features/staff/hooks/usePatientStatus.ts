@@ -12,8 +12,6 @@ function getDisplayStatus(lastUpdated: string, status: Patient["status"]) {
   }
 
   const lastUpdatedAt = new Date(lastUpdated).getTime();
-  const secondsSinceUpdate = Math.max(0, Math.floor((Date.now() - lastUpdatedAt) / 1000));
-
   if (Date.now() - lastUpdatedAt > 5000) {
     return "idle" as const;
   }

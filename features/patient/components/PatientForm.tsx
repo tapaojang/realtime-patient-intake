@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { usePatientForm } from "@/features/patient/hooks";
+import { UseFormRegisterReturn } from "react-hook-form";
 
 import { ChevronDown, CalendarIcon, CheckCircle2 } from "lucide-react";
 import { FormInput, Alert  } from "@/features/patient/components";
@@ -111,7 +112,7 @@ function ThemeSelect({
   required?: boolean;
   options: string[];
   placeholder: string;
-  register?: ReturnType<typeof usePatientForm>["register"] extends (...args: any) => infer R ? R : never;
+  register?: UseFormRegisterReturn;
 }) {
   return (
     <div className="w-full">

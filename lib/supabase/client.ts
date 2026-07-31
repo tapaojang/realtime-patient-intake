@@ -12,7 +12,6 @@ if (!supabaseUrl || !supabaseAnonKey) {
 
 declare global {
   // Preserve a single client instance across module reloads in development.
-  // eslint-disable-next-line no-var
   var __supabaseClient: SupabaseClient | undefined;
 }
 
