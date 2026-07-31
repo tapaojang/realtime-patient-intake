@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 export default function PatientPage() {
   return (
     <main className="min-h-screen bg-background px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+      <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
         <header className="space-y-2">
             <Link
                 href="/"

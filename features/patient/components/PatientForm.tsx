@@ -5,8 +5,8 @@ import { useState, type TextareaHTMLAttributes } from "react";
 import { Button, Calendar, Popover, PopoverContent, PopoverTrigger } from "@/components/ui";
 import { usePatientForm } from "@/features/patient/hooks";
 
-import { ChevronDown, CalendarIcon } from "lucide-react";
-import { FormInput, Alert } from "@/features/patient/components";
+import { ChevronDown, CalendarIcon, CheckCircle2 } from "lucide-react";
+import { FormInput, Alert  } from "@/features/patient/components";
 
 import { cn } from "@/lib/utils"; 
 import { format } from "date-fns";
@@ -84,7 +84,7 @@ function SegmentedGender({ value, onChange }: { value: Gender; onChange: (value:
             aria-checked={isSelected}
             onClick={() => onChange(option.value)}
             className={[
-              "rounded-lg px-3 py-2.5 text-xs sm:text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-primary/15 min-h-[40px] flex items-center justify-center",
+              "rounded-lg px-3 py-2.5 text-xs sm:text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-primary/15 min-h-10 flex items-center justify-center",
               isSelected
                 ? "border-primary bg-primary text-primary-foreground shadow-sm"
                 : "border-transparent bg-background text-foreground hover:border-primary/50",
@@ -187,21 +187,30 @@ export function PatientForm() {
 
   if (isSubmitted) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm space-y-5">
-        <Alert
-          variant="success"
-          title="Registration Submitted"
-          className="border-border bg-card text-foreground"
+      <div className="mx-auto max-w-4xl p-2 sm:p-5 space-y-5">
+        <div
+          className="rounded-3xl border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950 p-6 flex flex-col items-center text-center space-y-3 shadow-sm"
         >
-          Thank you. Your patient registration has been submitted successfully.
-        </Alert>
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-400">
+            <CheckCircle2 className="h-6 w-6" />
+          </div>
+          
+          <div className="space-y-1">
+            <h5 className="text-base font-bold text-emerald-900 dark:text-emerald-100">
+              Registration Submitted
+            </h5>
+            <p className="text-xs sm:text-sm text-emerald-800 dark:text-emerald-200 leading-relaxed max-w-md">
+              Thank you. Your patient registration has been submitted successfully.
+            </p>
+          </div>
+        </div>
 
         <div className="flex justify-center">
           <Button
             type="button"
             variant="secondary"
             onClick={resetForm}
-            className="min-h-12 w-full sm:w-auto rounded-xl border-border bg-card px-6 text-foreground hover:bg-background"
+            className="min-h-12 w-full sm:w-auto rounded-xl border-border bg-card px-6 text-foreground cursor-pointer hover:bg-foreground hover:text-white"
           >
             Register Another Patient
           </Button>

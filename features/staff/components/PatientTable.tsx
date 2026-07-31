@@ -13,7 +13,14 @@ type PatientTableProps = {
 };
 
 export function PatientTable({ patients }: PatientTableProps) {
-  const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
+  // Track the id, not the object itself — the object is a snapshot that
+  // goes stale the moment a realtime update replaces the `patients` array.
+  const [selectedPatientId, setSelectedPatientId] = useState<string | null>(null);
+
+  // Always look the patient up fresh from the current `patients` array on
+  // every render, so the modal reflects the latest realtime data just like
+  // each row does.
+  const selectedPatient = patients.find((patient) => patient.id === selectedPatientId) ?? null;
 
   if (patients.length === 0) {
     return (
@@ -27,7 +34,7 @@ export function PatientTable({ patients }: PatientTableProps) {
     <>
       <Card className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] border-collapse">
+          <table className="w-full min-w-180 border-collapse">
             <thead>
               <tr className="border-b border-border bg-muted/40 text-left">
                 <th className="whitespace-nowrap py-3.5 pl-5 pr-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -56,7 +63,7 @@ export function PatientTable({ patients }: PatientTableProps) {
                 <PatientTableRow
                   key={patient.id}
                   patient={patient}
-                  onViewDetail={setSelectedPatient}
+                  onViewDetail={(clickedPatient) => setSelectedPatientId(clickedPatient.id)}
                 />
               ))}
             </tbody>
@@ -67,7 +74,7 @@ export function PatientTable({ patients }: PatientTableProps) {
       {selectedPatient ? (
         <PatientDetailModal
           patient={selectedPatient}
-          onClose={() => setSelectedPatient(null)}
+          onClose={() => setSelectedPatientId(null)}
         />
       ) : null}
     </>

@@ -2,8 +2,8 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export function StatCard({ title, value, icon: Icon, trend, colorClass }: any) {
   return (
-    <Card className="rounded-3xl border-border bg-card p-2 shadow-sm transition-all hover:shadow-md">
-      <CardContent className="flex items-center justify-between p-4 sm:p-6">
+    <Card className="rounded-2xl border-border bg-card p-2 shadow-sm transition-all hover:shadow-md">
+      <CardContent className="flex items-center justify-between px-2 py-1 sm:px-4">
         <div className="space-y-1">
           <p className="text-sm font-medium text-muted-foreground">{title}</p>
           <h3 className="text-2xl font-bold tracking-tight text-foreground">{value}</h3>

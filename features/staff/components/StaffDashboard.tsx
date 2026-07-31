@@ -74,14 +74,14 @@ export function StaffDashboard() {
     <section className="space-y-6">
 
       {/* Header Card */}
-      <Card className="rounded-3xl border-border bg-card px-4 sm:px-6 py-6 shadow-sm">
+      <Card className="rounded-3xl border-border bg-card px-4 sm:px-6 py-5 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
               <Activity className="h-6 w-6" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-bold text-foreground">
+              <h2 className="text-base sm:text-lg font-bold text-foreground">
                 Live Patient Intake
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground">
@@ -133,7 +133,7 @@ export function StaffDashboard() {
       </div>
 
       {/* Main Content Area */}
-      <div className="relative min-h-[400px]">
+      <div className="relative min-h-100">
         {isLoading ? (
           <LoadingTable />
         ) : patients.length === 0 ? (
