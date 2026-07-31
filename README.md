@@ -27,7 +27,7 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000)
-Deployed Project [http://localhost:3000](http://localhost:3000)
+Deployed Project [https://realtime-patient-intake-three.vercel.app/](https://realtime-patient-intake-three.vercel.app/)
 
 
 - `/patient` — patient intake form
