@@ -7,9 +7,49 @@ import type { Patient } from "@/types/patient";
 
 type RealtimeSubscriptionStatus = "SUBSCRIBED" | "TIMED_OUT" | "CLOSED" | "CHANNEL_ERROR";
 
-type PatientRow = Patient & {
+// Shape of a raw row as it comes back from Supabase (snake_case, matches the DB columns)
+type PatientRow = {
+  id: string;
   session_id: string;
+  first_name: string;
+  middle_name: string | null;
+  last_name: string;
+  date_of_birth: string;
+  gender: Patient["gender"];
+  phone: string;
+  email: string;
+  address: string;
+  preferred_language: string | null;
+  nationality: string | null;
+  emergency_contact_name: string | null;
+  emergency_contact_relationship: string | null;
+  religion: string | null;
+  status: Patient["status"];
+  last_updated: string;
 };
+
+// Single source of truth for converting a DB row -> the Patient shape used across the app
+function mapRowToPatient(row: PatientRow): Patient & { sessionId: string } {
+  return {
+    id: row.id,
+    sessionId: row.session_id,
+    firstName: row.first_name,
+    middleName: row.middle_name ?? undefined,
+    lastName: row.last_name,
+    dateOfBirth: row.date_of_birth,
+    gender: row.gender,
+    phone: row.phone,
+    email: row.email,
+    address: row.address,
+    preferredLanguage: row.preferred_language ?? undefined,
+    nationality: row.nationality ?? undefined,
+    emergencyContactName: row.emergency_contact_name ?? undefined,
+    emergencyContactRelationship: row.emergency_contact_relationship ?? undefined,
+    religion: row.religion ?? undefined,
+    status: row.status,
+    lastUpdated: row.last_updated,
+  };
+}
 
 function sortPatientsByLastUpdatedDesc(patients: Patient[]) {
   return [...patients].sort(
@@ -17,27 +57,13 @@ function sortPatientsByLastUpdatedDesc(patients: Patient[]) {
   );
 }
 
-function upsertPatientBySessionId(existingPatients: Map<string, Patient>, nextPatient: PatientRow) {
+function upsertPatientBySessionId(
+  existingPatients: Map<string, Patient>,
+  nextRow: PatientRow,
+) {
   const nextPatients = new Map(existingPatients);
-  nextPatients.set(nextPatient.session_id, {
-    id: nextPatient.id,
-    firstName: nextPatient.firstName,
-    lastName: nextPatient.lastName,
-    phone: nextPatient.phone,
-    email: nextPatient.email,
-    dateOfBirth: nextPatient.dateOfBirth,
-    address: nextPatient.address,
-    status: nextPatient.status,
-    lastUpdated: nextPatient.lastUpdated,
-    middleName: nextPatient.middleName,
-    gender: nextPatient.gender,
-    preferredLanguage: nextPatient.preferredLanguage,
-    nationality: nextPatient.nationality,
-    emergencyContactName: nextPatient.emergencyContactName,
-    emergencyContactRelationship: nextPatient.emergencyContactRelationship,
-    religion: nextPatient.religion,
-  });
-
+  const { sessionId, ...patient } = mapRowToPatient(nextRow);
+  nextPatients.set(sessionId, patient);
   return nextPatients;
 }
 
@@ -59,7 +85,7 @@ export function useRealtimePatients() {
         .from("patients")
         .select("*")
         .not("status", "is", null)
-        .order("lastUpdated", { ascending: false });
+        .order("last_updated", { ascending: false });
 
       if (!isActive) {
         return;
@@ -74,24 +100,8 @@ export function useRealtimePatients() {
       const nextPatientsBySession = new Map<string, Patient>();
 
       for (const row of (data as PatientRow[] | null) ?? []) {
-        nextPatientsBySession.set(row.session_id, {
-          id: row.id,
-          firstName: row.firstName,
-          lastName: row.lastName,
-          phone: row.phone,
-          email: row.email,
-          dateOfBirth: row.dateOfBirth,
-          address: row.address,
-          status: row.status,
-          lastUpdated: row.lastUpdated,
-          middleName: row.middleName,
-            gender: row.gender,
-            preferredLanguage: row.preferredLanguage,
-            nationality: row.nationality,
-            emergencyContactName: row.emergencyContactName,
-            emergencyContactRelationship: row.emergencyContactRelationship,
-            religion: row.religion,
-        });
+        const { sessionId, ...patient } = mapRowToPatient(row);
+        nextPatientsBySession.set(sessionId, patient);
       }
 
       patientsBySessionRef.current = nextPatientsBySession;
@@ -116,8 +126,8 @@ export function useRealtimePatients() {
             return;
           }
 
-          const nextPatient = payload.new as PatientRow;
-          patientsBySessionRef.current = upsertPatientBySessionId(patientsBySessionRef.current, nextPatient);
+          const nextRow = payload.new as PatientRow;
+          patientsBySessionRef.current = upsertPatientBySessionId(patientsBySessionRef.current, nextRow);
           setPatients(
             sortPatientsByLastUpdatedDesc(Array.from(patientsBySessionRef.current.values())),
           );
@@ -135,8 +145,8 @@ export function useRealtimePatients() {
             return;
           }
 
-          const nextPatient = payload.new as PatientRow;
-          patientsBySessionRef.current = upsertPatientBySessionId(patientsBySessionRef.current, nextPatient);
+          const nextRow = payload.new as PatientRow;
+          patientsBySessionRef.current = upsertPatientBySessionId(patientsBySessionRef.current, nextRow);
           setPatients(
             sortPatientsByLastUpdatedDesc(Array.from(patientsBySessionRef.current.values())),
           );
