@@ -13,13 +13,17 @@ export function formatSecondsAgo(secondsSinceUpdate: number) {
   const remainingSeconds = secondsSinceUpdate % 60;
 
   if (minutes < 60) {
-    return remainingSeconds > 0 ? `${minutes}m ${remainingSeconds}s ago` : `${minutes}m ago`;
+    return remainingSeconds > 0
+      ? `${minutes}m ${remainingSeconds}s ago`
+      : `${minutes}m ago`;
   }
 
   const hours = Math.floor(minutes / 60);
   const remainingMinutes = minutes % 60;
 
-  return remainingMinutes > 0 ? `${hours}h ${remainingMinutes}m ago` : `${hours}h ago`;
+  return remainingMinutes > 0
+    ? `${hours}h ${remainingMinutes}m ago`
+    : `${hours}h ago`;
 }
 
 export function formatDateOfBirth(dateOfBirth: string) {
@@ -47,6 +51,14 @@ export function formatGender(gender: Patient["gender"]) {
     default:
       return "-";
   }
+}
+
+export function formatTitleCase(str: string | null | undefined): string {
+  if (!str) return "";
+
+  return str
+    .toLowerCase()
+    .replace(/(?:^|[\s-_])\w/g, (match) => match.toUpperCase());
 }
 
 export function getPatientFullName(patient: Patient) {

@@ -10,6 +10,7 @@ import { usePatientStatus } from "@/features/staff/hooks";
 import {
   formatDateOfBirth,
   formatGender,
+  formatTitleCase,
   getAvatarColorClass,
   getPatientFullName,
   getPatientInitials,
@@ -24,7 +25,7 @@ function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="grid grid-cols-[8rem_1fr] gap-3 border-b border-slate-100 py-3 last:border-b-0">
       <dt className="text-sm font-medium text-slate-500">{label}</dt>
-      <dd className="min-w-0 break-words text-sm text-slate-900">{value}</dd>
+      <dd className="min-w-0 wrap-break-word text-sm text-slate-900">{value}</dd>
     </div>
   );
 }
@@ -102,11 +103,11 @@ export function PatientDetailModal({ patient, onClose }: PatientDetailModalProps
           <DetailRow label="Phone" value={patient.phone} />
           <DetailRow label="Email" value={patient.email} />
           <DetailRow label="Address" value={displayAddress} />
-          <DetailRow label="Language" value={patient.preferredLanguage || "-"} />
-          <DetailRow label="Nationality" value={patient.nationality || "-"} />
-          <DetailRow label="Religion" value={patient.religion || "-"} />
-          <DetailRow label="Emergency Contact" value={patient.emergencyContactName || "-"} />
-          <DetailRow label="Relationship" value={patient.emergencyContactRelationship || "-"} />
+          <DetailRow label="Language" value={formatTitleCase(patient.preferredLanguage) || "-"} />
+          <DetailRow label="Nationality" value={formatTitleCase(patient.nationality) || "-"} />
+          <DetailRow label="Religion" value={formatTitleCase(patient.religion) || "-"} />
+          <DetailRow label="Emergency Contact" value={formatTitleCase(patient.emergencyContactName) || "-"} />
+          <DetailRow label="Relationship" value={formatTitleCase(patient.emergencyContactRelationship) || "-"} />
         </dl>
       </div>
     </div>
